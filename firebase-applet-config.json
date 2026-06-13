@@ -1,10 +1,10 @@
 {
-  "projectId": "ultra-rarity-p8gvj",
-  "appId": "1:856897537079:web:641c9299f92ff47961ebb2",
-  "apiKey": "AIzaSyD3jnqi7KOo5UGX_ZvayHAuCyuYq-uQAio",
-  "authDomain": "ultra-rarity-p8gvj.firebaseapp.com",
+  "projectId": "ds-document-store",
+  "appId": "1:810540961287:web:036ddf9fce77be19f7e4a2",
+  "apiKey": "AIzaSyDsUPnFL3lBXWdbR5npwp6rC5k8cb5qhqI",
+  "authDomain": "ds-document-store.firebaseapp.com",
   "firestoreDatabaseId": "ai-studio-0968fe35-e34d-4b0d-9d79-53b667a556f2",
-  "storageBucket": "ultra-rarity-p8gvj.firebasestorage.app",
-  "messagingSenderId": "856897537079",
+  "storageBucket": "ds-document-store.firebasestorage.app",
+  "messagingSenderId": "810540961287",
   "measurementId": ""
 }
