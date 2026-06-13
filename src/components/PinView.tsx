@@ -96,7 +96,7 @@ export default function PinView({ existingPin, onSuccess, onResetUser }: PinView
   return (
     <div className="relative w-full h-screen bg-slate-50 flex items-center justify-center font-sans">
       {/* Background gradients */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-blue-100/30 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-100/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary-100/20 rounded-full blur-3xl pointer-events-none" />
 
       <AnimatePresence>
@@ -106,20 +106,20 @@ export default function PinView({ existingPin, onSuccess, onResetUser }: PinView
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="flex flex-col items-center justify-center p-8 bg-white border-2 border-blue-100 shadow-3d-blue rounded-3xl z-30 max-w-sm mx-4 aspect-square"
+            className="flex flex-col items-center justify-center p-8 bg-white border-2 border-amber-100 shadow-3d-emerald rounded-3xl z-30 max-w-sm mx-4 aspect-square"
           >
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: 'spring', stiffness: 180, damping: 11 }}
-              className="w-24 h-24 bg-blue-500 rounded-full flex items-center justify-center text-white shadow-3d-blue border-4 border-white mb-6 relative"
+              className="w-24 h-24 bg-emerald-805 rounded-full flex items-center justify-center text-amber-300 shadow-3d-emerald border-4 border-white mb-6 relative"
             >
-              {/* Floating blue decorative bubbles */}
-              <div className="absolute -top-3 -right-3 w-4 h-4 rounded-full bg-blue-400 blur-2xs" />
-              <div className="absolute -bottom-2 -left-3 w-5 h-5 rounded-full bg-blue-300 opacity-60" />
-              <CheckCircle2 className="w-14 h-14 stroke-[2.5]" />
+              {/* Floating gold decorative bubbles */}
+              <div className="absolute -top-3 -right-3 w-4 h-4 rounded-full bg-amber-400 blur-2xs" />
+              <div className="absolute -bottom-2 -left-3 w-5 h-5 rounded-full bg-emerald-600 opacity-60" />
+              <CheckCircle2 className="w-14 h-14 stroke-[2.5] text-amber-400" />
             </motion.div>
-            <h2 className="text-2xl font-display font-extrabold text-slate-800 text-center">
+            <h2 className="text-2xl font-display font-black text-slate-800 text-center">
               Access Granted
             </h2>
             <p className="text-slate-500 text-xs mt-2 font-medium tracking-wide">
@@ -135,10 +135,10 @@ export default function PinView({ existingPin, onSuccess, onResetUser }: PinView
           >
             {/* Lock Header */}
             <div className="mb-6">
-              <div className="w-14 h-14 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-blue-100 animate-float shadow-3d-white">
-                <CheckCircle2 className="w-6 h-6 stroke-[2]" />
+              <div className="w-14 h-14 bg-emerald-50 hover:bg-emerald-100 text-emerald-850 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-100 animate-float shadow-3d-white">
+                <CheckCircle2 className="w-6 h-6 stroke-[2] text-emerald-700" />
               </div>
-              <h3 className="text-2xl font-display font-extrabold text-slate-800">
+              <h3 className="text-2xl font-display font-black text-slate-800">
                 {existingPin
                   ? "Enter Security PIN"
                   : confirmMode
@@ -160,14 +160,14 @@ export default function PinView({ existingPin, onSuccess, onResetUser }: PinView
                 return (
                   <motion.div
                     key={idx}
-                    animate={filled ? { scale: 1.15, backgroundColor: '#2563eb' } : { scale: 1, backgroundColor: '#e2e8f0' }}
+                    animate={filled ? { scale: 1.15, backgroundColor: '#064e3b' } : { scale: 1, backgroundColor: '#e2e8f0' }}
                     transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                     className={`w-6 h-6 rounded-full border-2 ${
-                      filled ? 'border-blue-500' : 'border-slate-200'
+                      filled ? 'border-emerald-700' : 'border-slate-200'
                     } shadow-inner transition-colors duration-100 flex items-center justify-center`}
                   >
                     {filled && (
-                      <div className="w-2.5 h-2.5 rounded-full bg-white opacity-90 filter drop-shadow-md" />
+                       <div className="w-2.5 h-2.5 rounded-full bg-amber-400 opacity-95 filter drop-shadow-md" />
                     )}
                   </motion.div>
                 );
@@ -195,7 +195,7 @@ export default function PinView({ existingPin, onSuccess, onResetUser }: PinView
                   id={`keypad-${num}`}
                   onClick={() => handleNumClick(num)}
                   key={num}
-                  className="w-16 h-16 rounded-full bg-white hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-250 shadow-3d-white active:bg-slate-100 hover:border-blue-300 font-display font-black text-xl flex items-center justify-center transition-all cursor-pointer select-none"
+                  className="w-16 h-16 rounded-full bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-805 border border-slate-250 shadow-3d-white active:bg-slate-100 hover:border-amber-400 font-display font-black text-xl flex items-center justify-center transition-all cursor-pointer select-none"
                 >
                   {num}
                 </motion.button>
@@ -208,7 +208,7 @@ export default function PinView({ existingPin, onSuccess, onResetUser }: PinView
                 className="w-16 h-16 rounded-full flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 disabled:opacity-20 cursor-pointer select-none text-2xs font-bold leading-tight"
                 id="keypad-option"
               >
-                {!existingPin && <RefreshCw className="w-4 h-4 mb-0.5" />}
+                {!existingPin && <RefreshCw className="w-4 h-4 mb-0.5 text-emerald-800" />}
                 <span>{existingPin ? "" : `${pinLength === 4 ? 6 : 4} PIN`}</span>
               </button>
 
@@ -217,7 +217,7 @@ export default function PinView({ existingPin, onSuccess, onResetUser }: PinView
                 whileTap={{ scale: 0.95 }}
                 onClick={() => handleNumClick(0)}
                 id="keypad-0"
-                className="w-16 h-16 rounded-full bg-white hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-250 shadow-3d-white active:bg-slate-100 hover:border-blue-300 font-display font-black text-xl flex items-center justify-center transition-all cursor-pointer select-none"
+                className="w-16 h-16 rounded-full bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-805 border border-slate-250 shadow-3d-white active:bg-slate-100 hover:border-amber-400 font-display font-black text-xl flex items-center justify-center transition-all cursor-pointer select-none"
               >
                 0
               </motion.button>
@@ -237,7 +237,7 @@ export default function PinView({ existingPin, onSuccess, onResetUser }: PinView
             {onResetUser && (
               <button
                 onClick={onResetUser}
-                className="text-2xs text-slate-400 hover:text-blue-600 underline font-semibold cursor-pointer py-1"
+                className="text-2xs text-slate-400 hover:text-emerald-700 underline font-semibold cursor-pointer py-1"
                 id="reset-user-link"
               >
                 Sign in with another account

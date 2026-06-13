@@ -53,23 +53,23 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
         format: 'a4',
       });
 
-      // Background accent colors (blue & white style)
-      pdf.setFillColor(239, 246, 255); // light blue-50
+      // Background accent colors (emerald and gold style)
+      pdf.setFillColor(236, 253, 245); // light emerald-50
       pdf.rect(0, 0, 210, 45, 'F');
 
       // Top Header Header Title
-      pdf.setTextColor(30, 58, 138); // blue-900 font-display
+      pdf.setTextColor(6, 78, 59); // emerald-900 font-display
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(22);
       pdf.text('DOCUMENT STORE', 15, 20);
 
-      pdf.setTextColor(37, 99, 235); // blue-600
+      pdf.setTextColor(180, 83, 9); // amber-700 / gold
       pdf.setFontSize(10);
-      pdf.text('SECURE VAULT CERTIFICATE REPLICA', 15, 28);
+      pdf.text('SECURE GOLD VAULT CERTIFICATE REPLICA', 15, 28);
 
       pdf.setFontSize(8);
       pdf.setTextColor(100, 116, 139);
-      pdf.text(`SERIAL: DS-LOCK-${docItem.id.slice(0, 8).toUpperCase()}`, 15, 34);
+      pdf.text(`SERIAL: DS-GOLD-LOCK-${docItem.id.slice(0, 8).toUpperCase()}`, 15, 34);
 
       // Meta Box Info
       pdf.setDrawColor(226, 232, 240);
@@ -157,14 +157,14 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
       }
 
       // Security Seal Stamp Signatures
-      pdf.setFillColor(29, 78, 216); // blue-700
+      pdf.setFillColor(6, 95, 70); // emerald-800
       pdf.rect(150, 269, 45, 14, 'F');
       pdf.setTextColor(255, 255, 255);
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(9);
       pdf.text('VERIFIED REPLICA', 154, 275);
       pdf.setFontSize(7);
-      pdf.text('SECURE CLOUD DRIVE', 154, 280);
+      pdf.text('SECURE GOLD VAULT', 154, 280);
 
       // Download file naming format
       pdf.save(`${docItem.personName}_${docItem.documentName.replace(/\s+/g, '_')}.pdf`);
@@ -190,16 +190,16 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
         }
 
         // Header Background block
-        pdf.setFillColor(239, 246, 255);
+        pdf.setFillColor(236, 253, 245);
         pdf.rect(0, 0, 210, 45, 'F');
 
         // Header branding
-        pdf.setTextColor(30, 58, 138);
+        pdf.setTextColor(6, 78, 59);
         pdf.setFont('helvetica', 'bold');
         pdf.setFontSize(22);
         pdf.text('DOCUMENT STORE', 15, 20);
 
-        pdf.setTextColor(37, 99, 235);
+        pdf.setTextColor(180, 83, 9);
         pdf.setFontSize(10);
         pdf.text(`CONSOLIDATED HOLDER ARCHIVE: ${personName.toUpperCase()}`, 15, 28);
 
@@ -271,14 +271,14 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
         pdf.setLineDashPattern([], 0);
 
         // Stamp Sign
-        pdf.setFillColor(29, 78, 216); // blue-700
+        pdf.setFillColor(6, 95, 70); // emerald-800
         pdf.rect(150, 269, 45, 14, 'F');
         pdf.setTextColor(255, 255, 255);
         pdf.setFont('helvetica', 'bold');
         pdf.setFontSize(9);
         pdf.text('VERIFIED REPLICA', 154, 275);
         pdf.setFontSize(7);
-        pdf.text('DOCUMENT STORE Vault', 154, 280);
+        pdf.text('DOCUMENT STORE VAULT', 154, 280);
       });
 
       pdf.save(`${personName}_Folder_All_Certificates.pdf`);
@@ -307,19 +307,19 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
   return (
     <div className="w-full max-w-4xl mx-auto p-4 md:p-6 font-sans select-none">
       {/* Download Header banner */}
-      <div className="mb-8">
+      <div className="mb-8 font-sans">
         <h3 className="text-2xl font-display font-extrabold text-slate-800 flex items-center gap-2">
           <span>Unified Storage Folders</span>
-          <FolderOpen className="w-5 h-5 text-blue-600 shrink-0" />
+          <FolderOpen className="w-5 h-5 text-emerald-700 shrink-0" />
         </h3>
-        <p className="text-slate-400 text-xs mt-1 font-medium">
+        <p className="text-slate-404 text-xs mt-1 font-medium">
           Grouped directory matching folders structure. Click to export individual documents or download multi-item consolidated PDFs.
         </p>
       </div>
 
       {Object.keys(groupedPeople).length === 0 ? (
         <div className="text-center p-16 border-2 border-dashed border-slate-200 rounded-3xl bg-slate-50/20 text-slate-400 text-xs font-semibold">
-          Your private private vault is currently empty. Scan cards first.
+          Your private vault is currently empty. Scan cards first.
         </div>
       ) : (
         <div className="space-y-4">
@@ -336,10 +336,10 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
                 {/* Accordion Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer" onClick={() => toggleExpand(person)}>
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center font-display font-black text-lg relative shadow-3d-white">
+                    <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-100 flex items-center justify-center font-display font-black text-lg relative shadow-3d-white">
                       <span>{person.slice(0, 2).toUpperCase()}</span>
                       {/* Floating mini count circles */}
-                      <span className="absolute top-[-4px] right-[-4px] w-5 h-5 rounded-full bg-blue-600 text-white font-mono text-3xs font-extrabold flex items-center justify-center border-2 border-white animate-pulse">
+                      <span className="absolute top-[-4px] right-[-4px] w-5 h-5 rounded-full bg-emerald-700 text-amber-200 font-mono text-3xs font-extrabold flex items-center justify-center border-2 border-amber-305 animate-pulse">
                         {items.length}
                       </span>
                     </div>
@@ -358,10 +358,10 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
                         e.stopPropagation();
                         generateMultiPagePersonPDF(person, items);
                       }}
-                      className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-3d-blue-sm transition-all cursor-pointer"
+                      className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 border border-amber-550/30 text-amber-300 font-display font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-3d-emerald-sm transition-all cursor-pointer"
                       id={`download-folder-${person}`}
                     >
-                      <FileDown className="w-4 h-4" />
+                      <FileDown className="w-4 h-4 text-amber-400" />
                       <span>Download Folder PDF</span>
                     </button>
 
@@ -371,7 +371,7 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
                         e.stopPropagation();
                         onTriggerAddToPerson(person);
                       }}
-                      className="p-2 border border-slate-250 hover:border-blue-400 bg-white text-slate-550 hover:text-blue-750 hover:bg-blue-50 rounded-xl shadow-3d-white transition-all cursor-pointer"
+                      className="p-2 border border-slate-250 hover:border-amber-400 bg-white text-slate-550 hover:text-emerald-850 hover:bg-emerald-50 rounded-xl shadow-3d-white transition-all cursor-pointer"
                       title={`Add another document under ${person}'s folder`}
                       id={`quick-plus-add-${person}`}
                     >
@@ -413,7 +413,7 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
                                   {doc.documentName}
                                 </h5>
                                 <div className="flex items-center gap-1.5 mt-1">
-                                  <span className="text-blue-700 font-mono text-3xs font-extrabold uppercase px-1.5 py-0.5 bg-blue-50 rounded-md">
+                                  <span className="text-emerald-850 font-mono text-3xs font-extrabold uppercase px-1.5 py-0.5 bg-emerald-50 rounded-md">
                                     {doc.documentType}
                                   </span>
                                   <span className="text-slate-400 font-mono text-3xs font-bold">
@@ -426,10 +426,10 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
                             {/* Direct individual PDF Download */}
                             <button
                               onClick={() => generateDocumentPDF(doc)}
-                              className="px-3 py-1.5 bg-white border border-slate-250 hover:border-blue-400 text-slate-600 hover:text-blue-800 text-2xs font-bold rounded-lg flex items-center gap-1 shadow-3d-white cursor-pointer transition-all shrink-0"
+                              className="px-3 py-1.5 bg-white border border-slate-250 hover:border-amber-400 text-slate-600 hover:text-emerald-850 text-2xs font-bold rounded-lg flex items-center gap-1 shadow-3d-white cursor-pointer transition-all shrink-0"
                               id={`download-single-pdf-${doc.id}`}
                             >
-                              <FileDown className="w-3.5 h-3.5 text-blue-600" />
+                              <FileDown className="w-3.5 h-3.5 text-emerald-700" />
                               <span>Download PDF</span>
                             </button>
                           </div>
@@ -451,10 +451,10 @@ export default function DownloadView({ documents, onTriggerAddToPerson }: Downlo
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-6 right-6 z-50 bg-slate-900 border border-slate-800 text-white py-3.5 px-5 rounded-2xl flex items-center gap-3.5 shadow-2xl max-w-sm border-l-4 border-l-blue-500"
+            className="fixed bottom-6 right-6 z-50 bg-slate-900 border border-slate-800 text-white py-3.5 px-5 rounded-2xl flex items-center gap-3.5 shadow-2xl max-w-sm border-l-4 border-l-amber-500"
           >
-            <div className="w-6 h-6 rounded-full bg-blue-500 text-white flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
+            <div className="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-4 h-4 stroke-[2.5] text-amber-955" />
             </div>
             <p className="font-display font-semibold text-xs leading-normal">{downloadSuccessMessage}</p>
           </motion.div>

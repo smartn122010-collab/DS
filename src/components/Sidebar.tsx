@@ -73,7 +73,7 @@ export default function Sidebar({
           >
             <div>
               {/* Header drawer profile banner */}
-              <div className="relative p-6 bg-linear-to-b from-blue-950 to-blue-900 text-white rounded-br-3xl flex flex-col gap-4 overflow-hidden shadow-md">
+              <div className="relative p-6 bg-linear-to-b from-emerald-950 via-emerald-900 to-emerald-950 text-white rounded-br-3xl flex flex-col gap-4 overflow-hidden border-b border-amber-400/35 shadow-md">
                 {/* Close Button on Mobile */}
                 <button
                   onClick={onClose}
@@ -83,20 +83,20 @@ export default function Sidebar({
                   <X className="w-5 h-5" />
                 </button>
 
-                {/* Floating graphic */}
-                <div className="absolute top-[-30px] right-[-30px] w-32 h-32 rounded-full bg-blue-500/10 blur-xl pointer-events-none" />
+                {/* Floating gold glare */}
+                <div className="absolute top-[-30px] right-[-30px] w-32 h-32 rounded-full bg-amber-500/10 blur-xl pointer-events-none" />
 
                 {/* Profile Badge */}
                 <div className="flex items-center gap-4.5 mt-2">
-                  <div className="w-14 h-14 rounded-2xl bg-linear-to-tr from-blue-500 to-blue-650 border-2 border-white flex items-center justify-center font-display font-medium text-2xl shadow-3d-blue relative">
+                  <div className="w-14 h-14 rounded-2xl bg-linear-to-tr from-emerald-600 via-emerald-800 to-amber-700 border-2 border-amber-400 flex items-center justify-center font-display font-black text-2xl text-amber-300 shadow-3d-emerald relative">
                     {profile?.name ? profile.name.charAt(0).toUpperCase() : 'U'}
                     <div className="absolute top-1 left-1.5 w-3 h-1.5 bg-white/25 rounded-full blur-3xs" />
                   </div>
                   <div className="truncate max-w-[170px]">
-                    <h4 className="font-display font-bold text-lg leading-tight truncate">
+                    <h4 className="font-display font-bold text-lg leading-tight truncate text-amber-200">
                       {profile?.name || 'Secure User'}
                     </h4>
-                    <span className="text-blue-300 text-xs font-medium truncate block opacity-85">
+                    <span className="text-emerald-305 text-xs font-medium truncate block opacity-85">
                       {profile?.email || 'authenticated@ds.com'}
                     </span>
                   </div>
@@ -115,18 +115,18 @@ export default function Sidebar({
                       id={`sidebar-tab-${item.id}`}
                       className={`w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl font-display font-bold text-sm text-left transition-all cursor-pointer ${
                         active
-                          ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500 shadow-3d-blue-sm'
+                          ? 'bg-emerald-50 text-emerald-900 border-l-4 border-amber-500 shadow-3d-emerald-sm'
                           : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-l-4 border-transparent'
                       }`}
                     >
                       <div
                         className={`p-1.5 rounded-lg ${
-                          active ? 'bg-blue-100 text-blue-700' : 'bg-slate-50 text-slate-400'
+                          active ? 'bg-emerald-100 text-emerald-850' : 'bg-slate-50 text-slate-400'
                         }`}
                       >
                         <Icon className="w-4.5 h-4.5" />
                       </div>
-                      <span>{item.label}</span>
+                      <span className={active ? 'text-emerald-950 font-black' : ''}>{item.label}</span>
                     </button>
                   );
                 })}
@@ -136,15 +136,15 @@ export default function Sidebar({
             {/* Sticky Actions and Status at Footer */}
             <div className="p-6 border-t border-slate-100 bg-linear-to-b from-transparent to-slate-50/70 space-y-4">
               {/* Cloud backup status label */}
-              <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-100 flex items-center gap-3.5">
-                <div className="w-8.5 h-8.5 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
-                  <CloudLightning className="w-4.5 h-4.5 animate-pulse" />
+              <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100/80 flex items-center gap-3.5">
+                <div className="w-8.5 h-8.5 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0 border border-emerald-200">
+                  <CloudLightning className="w-4.5 h-4.5 animate-pulse text-amber-600" />
                 </div>
                 <div>
-                  <h5 className="font-sans font-bold text-blue-950 text-xs">
+                  <h5 className="font-sans font-bold text-emerald-950 text-xs">
                     {profile?.driveBackupEnabled ? 'Google Backup Active' : 'Offline Engine Safe'}
                   </h5>
-                  <p className="text-blue-600/70 text-2xs font-semibold leading-tight">
+                  <p className="text-emerald-750/70 text-2xs font-semibold leading-tight">
                     {profile?.driveBackupEnabled ? 'Synced with G-Drive folder' : 'Stored locally in Secure DB'}
                   </p>
                 </div>
@@ -153,9 +153,9 @@ export default function Sidebar({
               <button
                 onClick={onLock}
                 id="sidebar-lock-btn"
-                className="w-full flex items-center justify-center gap-2.5 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-sm rounded-xl transition-all cursor-pointer shadow-3d-blue hover:translate-y-0.5"
+                className="w-full flex items-center justify-center gap-2.5 py-3.5 bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-display font-bold text-sm rounded-xl border border-amber-550/30 transition-all cursor-pointer shadow-3d-emerald hover:translate-y-0.5"
               >
-                <Lock className="w-4 h-4 text-blue-200" />
+                <Lock className="w-4 h-4 text-amber-400" />
                 <span>Lock & Exit Vault</span>
               </button>
 

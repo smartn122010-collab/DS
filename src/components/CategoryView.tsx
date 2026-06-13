@@ -112,10 +112,10 @@ export default function CategoryView({
         {/* Scan Button on Top relative to this Category as requested! */}
         <button
           onClick={() => onScanWithCategory(selectedCategory)}
-          className="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-xs flex items-center gap-2 shadow-3d-blue hover:translate-y-0.5 transition-all cursor-pointer"
+          className="px-5 py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-amber-300 border border-amber-550/30 font-display font-bold text-xs flex items-center gap-2 shadow-3d-emerald hover:translate-y-0.5 transition-all cursor-pointer"
           id="category-scan-header-btn"
         >
-          <Scan className="w-4.5 h-4.5" />
+          <Scan className="w-4.5 h-4.5 text-amber-400 animate-pulse" />
           <span>Scan Secure {selectedCategory}</span>
         </button>
       </div>
@@ -133,14 +133,14 @@ export default function CategoryView({
               onClick={() => setSelectedCategory(item.cat)}
               className={`flex items-center gap-2.5 px-4.5 py-3 border rounded-2xl font-display font-bold text-xs shrink-0 whitespace-nowrap transition-all cursor-pointer ${
                 active
-                  ? 'border-blue-500 bg-blue-50 text-blue-800 shadow-3d-blue-sm'
+                  ? 'border-amber-400 bg-emerald-50 text-emerald-950 shadow-3d-emerald-sm'
                   : 'border-slate-200 bg-white hover:border-slate-300 text-slate-600'
               }`}
               id={`cat-tab-selector-${item.cat}`}
             >
-              <Icon className="w-4 h-4 shrink-0" />
+              <Icon className={active ? 'w-4 h-4 shrink-0 text-emerald-750' : 'w-4 h-4 shrink-0'} />
               <span>{item.label}</span>
-              <span className={`text-3xs font-mono font-bold py-0.5 px-1.5 rounded-full ${active ? 'bg-blue-205 text-blue-800' : 'bg-slate-100 text-slate-400'}`}>
+              <span className={`text-3xs font-mono font-bold py-0.5 px-1.5 rounded-full ${active ? 'bg-emerald-150 text-emerald-900 font-extrabold' : 'bg-slate-100 text-slate-400'}`}>
                 {count}
               </span>
             </button>
@@ -155,7 +155,7 @@ export default function CategoryView({
             No secure duplicates archived under the **{selectedCategory}** category.
             <button
               onClick={() => onScanWithCategory(selectedCategory)}
-              className="mt-4 block mx-auto text-blue-600 hover:text-blue-700 hover:underline font-bold text-xs cursor-pointer"
+              className="mt-4 block mx-auto text-emerald-700 hover:text-emerald-850 hover:underline font-bold text-xs cursor-pointer"
             >
               Scan a {selectedCategory} document now
             </button>
@@ -167,7 +167,7 @@ export default function CategoryView({
                 whileHover={{ y: -3 }}
                 onClick={() => onInspectDocument(doc)}
                 key={doc.id}
-                className="group relative rounded-2xl border border-slate-250 bg-white p-5 cursor-pointer shadow-3d-white hover:border-blue-400/80 hover:shadow-3d-blue/5 transition-all flex flex-col justify-between"
+                className="group relative rounded-2xl border border-slate-250 bg-white p-5 cursor-pointer shadow-3d-white hover:border-amber-450 hover:shadow-3d-emerald/5 transition-all flex flex-col justify-between"
                 id={`cat-doc-cell-${selectedCategory}-${idx}`}
               >
                 <div>
@@ -191,7 +191,7 @@ export default function CategoryView({
                       referrerPolicy="no-referrer"
                     />
                     <div className="absolute inset-0 bg-slate-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="text-3xs text-white lg:font-display font-medium bg-blue-600/90 py-1.5 px-3 rounded-md shadow-3d-blue-sm">
+                      <span className="text-3xs text-amber-300 lg:font-display font-bold bg-emerald-950/95 py-1.5 px-3 rounded-md border border-amber-500/30 shadow-3d-emerald-sm">
                         VIEW SECURE CARD
                       </span>
                     </div>
@@ -229,9 +229,9 @@ export default function CategoryView({
       </div>
 
       {/* Safety Badge footer */}
-      <div className="mt-12 p-4 bg-blue-50/50 border border-blue-100 rounded-2xl flex items-center gap-3">
-        <Shield className="w-5 h-5 text-blue-600 shrink-0" />
-        <p className="text-blue-800 text-xs font-semibold">
+      <div className="mt-12 p-4 bg-emerald-50/50 border border-emerald-100 rounded-2xl flex items-center gap-3">
+        <Shield className="w-5 h-5 text-amber-600 shrink-0" />
+        <p className="text-emerald-800 text-xs font-semibold">
           Cloud Isolation: These duplicate certificates are locked in personal Firestore vaults and backed with state-grade local sandboxing.
         </p>
       </div>

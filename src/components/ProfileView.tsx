@@ -115,23 +115,23 @@ export default function ProfileView({
       {/* Main card */}
       <div className="space-y-6">
         {/* Profile Card Header Info */}
-        <div className="p-6 bg-linear-to-b from-slate-900 to-blue-950 text-white rounded-3xl border border-white/10 shadow-3d-blue relative overflow-hidden">
-          <div className="absolute right-[-20px] top-[-20px] w-28 h-28 rounded-full bg-blue-500/10 blur-xl pointer-events-none" />
+        <div className="p-6 bg-linear-to-b from-slate-900 to-emerald-950 text-white rounded-3xl border border-white/10 shadow-3d-emerald relative overflow-hidden">
+          <div className="absolute right-[-20px] top-[-20px] w-28 h-28 rounded-full bg-emerald-500/10 blur-xl pointer-events-none" />
 
           <div className="flex flex-col sm:flex-row items-center gap-5">
-            <div className="w-18 h-18 rounded-2xl bg-linear-to-tr from-blue-400 to-indigo-600 border-2 border-white flex items-center justify-center font-display font-black text-3xl shadow-3d-blue relative">
+            <div className="w-18 h-18 rounded-2xl bg-linear-to-tr from-emerald-600 to-emerald-800 border-2 border-amber-400 flex items-center justify-center font-display font-black text-3xl text-amber-300 shadow-3d-emerald relative">
               {profile?.name ? profile.name.charAt(0).toUpperCase() : 'U'}
               <div className="absolute top-1 left-2 w-4 h-2 bg-white/30 rounded-full blur-2xs" />
             </div>
 
             <div className="text-center sm:text-left truncate w-full">
-              <span className="text-blue-300 text-3xs font-extrabold pb-1 tracking-wider block">
+              <span className="text-amber-300 text-3xs font-extrabold pb-1 tracking-wider block">
                 AUTHENTICATED VAULT PASS
               </span>
               <h4 className="font-display font-black text-xl leading-snug truncate">
                 {profile?.name || 'Secure User'}
               </h4>
-              <p className="text-blue-200 text-xs truncate opacity-85 mt-0.5">
+              <p className="text-emerald-200 text-xs truncate opacity-85 mt-0.5">
                 {profile?.email || 'authenticated@ds.com'}
               </p>
             </div>
@@ -154,17 +154,17 @@ export default function ProfileView({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Edit your display name"
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 bg-white font-display font-bold text-sm transition-all"
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-450 focus:ring-2 focus:ring-emerald-50 bg-white font-display font-bold text-sm transition-all"
                 id="profile-name-input"
               />
               <button
                 onClick={handleProfileSave}
                 disabled={saveLoading}
-                className="p-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-3d-blue-sm hover:translate-y-0 active:translate-y-1 transition-all cursor-pointer flex items-center justify-center"
+                className="p-3 bg-emerald-805 border border-amber-550/30 text-amber-300 hover:bg-emerald-900 rounded-xl shadow-3d-emerald-sm hover:translate-y-0 active:translate-y-1 transition-all cursor-pointer flex items-center justify-center"
                 title="Save profile display changes"
                 id="profile-name-save-btn"
               >
-                <Save className="w-5 h-5" />
+                <Save className="w-5 h-5 text-amber-400" />
               </button>
             </div>
           </div>
@@ -185,7 +185,7 @@ export default function ProfileView({
             </div>
             <button
               onClick={() => setShowPinModal(true)}
-              className="px-4 py-2 bg-slate-100 border border-slate-250 hover:bg-blue-50 hover:text-blue-800 hover:border-blue-300 rounded-xl text-slate-600 font-display font-bold text-xs shadow-3d-white cursor-pointer select-none transition-all active:translate-y-0.5"
+              className="px-4 py-2 bg-slate-100 border border-slate-250 hover:bg-emerald-50 hover:text-emerald-805 hover:border-amber-400 rounded-xl text-slate-600 font-display font-bold text-xs shadow-3d-white cursor-pointer select-none transition-all active:translate-y-0.5"
               id="set-pin-trigger-btn"
             >
               Modify PIN Lock
@@ -201,10 +201,10 @@ export default function ProfileView({
             </div>
             <button
               onClick={() => setDriveSync(!driveSync)}
-              className="text-blue-600 focus:outline-hidden cursor-pointer"
+              className="text-emerald-700 focus:outline-hidden cursor-pointer"
               id="drive-sync-toggle"
             >
-              {driveSync ? <ToggleRight className="w-10 h-10 animate-pulse" /> : <ToggleLeft className="w-10 h-10 text-slate-400" />}
+              {driveSync ? <ToggleRight className="w-10 h-10 text-emerald-805 animate-pulse" /> : <ToggleLeft className="w-10 h-10 text-slate-400" />}
             </button>
           </div>
 
@@ -228,7 +228,7 @@ export default function ProfileView({
                 </>
               ) : (
                 <>
-                  <Moon className="w-4 h-4 text-blue-500" />
+                  <Moon className="w-4 h-4 text-emerald-600 fill-emerald-100" />
                   <span>Twilight Dark</span>
                 </>
               )}
@@ -240,10 +240,10 @@ export default function ProfileView({
         <div className="p-4 flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
             onClick={onLock}
-            className="w-full sm:w-auto px-6 py-3 bg-slate-900 border border-slate-800 text-white hover:bg-blue-700 hover:border-blue-600 font-display font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+            className="w-full sm:w-auto px-6 py-3 bg-slate-900 border border-slate-800 text-white hover:bg-emerald-800 hover:border-emerald-700 hover:text-amber-300 font-display font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
             id="profile-lock-btn"
           >
-            <Lock className="w-4 h-4 text-blue-400" />
+            <Lock className="w-4 h-4 text-amber-400" />
             <span>Lock & Exit Vault</span>
           </button>
 
@@ -305,7 +305,7 @@ export default function ProfileView({
                     setConfirmPin('');
                   }}
                   className={`flex-1 py-1.5 font-display font-bold text-2xs rounded-lg transition-all cursor-pointer ${
-                    pinLength === 6 ? 'bg-white text-blue-800 shadow-xs' : 'text-slate-500'
+                    pinLength === 6 ? 'bg-white text-emerald-805 shadow-xs' : 'text-slate-500'
                   }`}
                   id="pin-length-6-btn"
                 >
@@ -328,7 +328,7 @@ export default function ProfileView({
                       setPinStatusMessage('');
                     }}
                     placeholder={`Enter ${pinLength} digit code`}
-                    className="w-full text-center tracking-widest px-4 py-2.5 rounded-xl border border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 bg-slate-50/50 font-display font-bold text-lg"
+                    className="w-full text-center tracking-widest px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-450 focus:ring-2 focus:ring-emerald-50 bg-slate-50/50 font-display font-bold text-lg"
                     id="new-pin-input"
                   />
                 </div>
@@ -347,7 +347,7 @@ export default function ProfileView({
                       setPinStatusMessage('');
                     }}
                     placeholder="Re-enter to confirm"
-                    className="w-full text-center tracking-widest px-4 py-2.5 rounded-xl border border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 bg-slate-50/50 font-display font-bold text-lg"
+                    className="w-full text-center tracking-widest px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-450 focus:ring-2 focus:ring-emerald-50 bg-slate-50/50 font-display font-bold text-lg"
                     id="confirm-pin-input"
                   />
                 </div>
@@ -369,7 +369,7 @@ export default function ProfileView({
                 </button>
                 <button
                   onClick={handlePinUpdateSubmit}
-                  className="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-xs shadow-3d-blue-sm cursor-pointer"
+                  className="flex-1 py-2 rounded-xl bg-emerald-805 border border-amber-550/30 text-amber-300 font-display font-bold text-xs shadow-3d-emerald-sm cursor-pointer"
                   id="pin-dialog-submit-btn"
                 >
                   Confirm PIN
@@ -394,9 +394,9 @@ export default function ProfileView({
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 220, damping: 14 }}
-              className="bg-white p-7 rounded-3xl border border-blue-100 shadow-3d-blue max-w-xs text-center flex flex-col items-center"
+              className="bg-white p-7 rounded-3xl border border-amber-100 shadow-3d-emerald max-w-xs text-center flex flex-col items-center"
             >
-              <div className="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center text-white border-4 border-white shadow-3d-blue relative mb-4">
+              <div className="w-14 h-14 bg-emerald-805 rounded-full flex items-center justify-center text-amber-300 border-4 border-white shadow-3d-emerald relative mb-4">
                 <Check className="w-8 h-8 stroke-[3]" />
                 <div className="absolute top-1 left-2 w-3 h-1.5 bg-white/20 rounded-full blur-2xs" />
               </div>
@@ -404,7 +404,7 @@ export default function ProfileView({
                 PIN Match Confirmed!
               </h4>
               <p className="text-slate-400 text-2xs mt-1.5 leading-normal">
-                Your secure passcode settings have been refreshed. Royal Blue secure locks activated.
+                Your secure passcode settings have been refreshed. Custom emerald premium locks activated.
               </p>
             </motion.div>
           </motion.div>

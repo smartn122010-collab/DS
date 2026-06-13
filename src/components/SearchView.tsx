@@ -96,8 +96,8 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
       {/* Styled 3D Search box input */}
       <div className="relative group max-w-xl mb-8">
         {/* Outer 3D Shadow Box */}
-        <div className="absolute inset-0 bg-blue-700/80 rounded-2xl translate-y-1.5 transition-transform" />
-        <div className="relative flex items-center bg-white border-2 border-slate-200 focus-within:border-blue-500 py-3.5 px-4.5 rounded-2xl translate-y-0 active:translate-y-1 hover:border-slate-350 transition-all shadow-md group-focus-within:translate-y-1">
+        <div className="absolute inset-0 bg-emerald-800 rounded-2xl translate-y-1.5 transition-transform" />
+        <div className="relative flex items-center bg-white border-2 border-slate-200 focus-within:border-amber-505 py-3.5 px-4.5 rounded-2xl translate-y-0 active:translate-y-1 hover:border-slate-350 transition-all shadow-md group-focus-within:translate-y-1">
           <Search className="w-5 h-5 text-slate-400 mr-3 shrink-0" />
           <input
             type="text"
@@ -134,11 +134,11 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
                 <button
                   key={i}
                   onClick={() => setSearchQuery(sug)}
-                  className="w-full text-left px-3 py-2 hover:bg-blue-50 text-slate-700 hover:text-blue-800 font-display font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-between"
+                  className="w-full text-left px-3 py-2 hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 font-display font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-between"
                   id={`search-suggestion-${i}`}
                 >
                   <span>{sug}</span>
-                  <ArrowRight className="w-3.5 h-3.5 opacity-40" />
+                  <ArrowRight className="w-3.5 h-3.5 opacity-40 text-emerald-800" />
                 </button>
               ))}
             </motion.div>
@@ -164,16 +164,16 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
                   whileHover={{ scale: 1.02 }}
                   onClick={() => setSelectedDoc(doc)}
                   key={doc.id}
-                  className="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-3d-white hover:border-blue-300 hover:shadow-3d-blue/5 cursor-pointer flex flex-col justify-between transition-all"
+                  className="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-3d-white hover:border-amber-400 hover:shadow-3d-emerald/5 cursor-pointer flex flex-col justify-between transition-all"
                   id={`search-doc-cell-${idx}`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                       <FileText className="w-4.5 h-4.5" />
                     </div>
                     <div className="truncate flex-1">
                       <h5 className="font-display font-bold text-sm text-slate-700 truncate">{doc.documentName}</h5>
-                      <span className="font-display font-bold text-blue-700 text-3xs uppercase tracking-wider block bg-blue-50 py-0.5 px-2 rounded-md w-fit mt-1">
+                      <span className="font-display font-black text-emerald-850 text-3xs uppercase tracking-wider block bg-emerald-50 py-0.5 px-2 rounded-md w-fit mt-1 border border-emerald-100">
                         {doc.documentType}
                       </span>
                     </div>
@@ -199,9 +199,10 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
           )}
         </div>
 
-        {/* Directory Side Panel (Screen 6 People listing) */}        <div>
+        {/* Directory Side Panel (Screen 6 People listing) */}
+        <div>
           <h4 className="font-display font-extrabold text-base text-slate-700 mb-4 flex items-center gap-1.5">
-            <User className="w-5 h-5 text-blue-600" />
+            <User className="w-5 h-5 text-emerald-700" />
             <span>Holder Directories</span>
           </h4>
 
@@ -215,7 +216,7 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
                 <div
                   key={idx}
                   onClick={() => setSearchQuery(p.name)}
-                  className="p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/5 cursor-pointer flex items-center justify-between transition-all shadow-3d-white"
+                  className="p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 hover:bg-emerald-50/5 cursor-pointer flex items-center justify-between transition-all shadow-3d-white"
                   id={`search-person-${idx}`}
                 >
                   <div className="flex items-center gap-3 truncate">
@@ -236,10 +237,10 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
                       e.stopPropagation();
                       onTriggerNewScanForUser(p.name);
                     }}
-                    className="p-1.5 px-3 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl text-2xs font-bold transition-all border border-blue-100 shadow-3d-blue-sm hover:translate-y-0.5 cursor-pointer flex items-center gap-1 shrink-0"
+                    className="p-1.5 px-3 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 hover:text-emerald-950 rounded-xl text-2xs font-bold transition-all border border-emerald-100 shadow-3d-emerald-sm hover:translate-y-0.5 cursor-pointer flex items-center gap-1 shrink-0"
                     title={`Add more documents for ${p.name}`}
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <Plus className="w-3.5 h-3.5 text-amber-600" />
                     <span>Scan</span>
                   </button>
                 </div>
@@ -268,8 +269,8 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
               {/* Header */}
               <div className="p-5.5 border-b border-slate-100 flex justify-between items-center bg-linear-to-b from-slate-50 to-transparent">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-50 rounded-lg text-blue-600">
-                    <Sparkles className="w-5 h-5" />
+                  <div className="p-2 bg-emerald-50 rounded-lg text-emerald-750">
+                    <Sparkles className="w-5 h-5 text-amber-505" />
                   </div>
                   <div>
                     <h4 className="font-display font-extrabold text-sm text-slate-800 tracking-tight">
@@ -312,7 +313,7 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
                     className="max-h-[220px] object-contain rounded-lg filter shadow-lg"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute top-2.5 right-2.5 px-3 py-1 rounded-xl bg-blue-600 text-white font-mono text-3xs font-black tracking-wider shadow-3d-blue">
+                  <div className="absolute top-2.5 right-2.5 px-3 py-1 rounded-xl bg-emerald-805 text-amber-300 border border-amber-500/20 font-mono text-3xs font-black tracking-wider shadow-3d-emerald">
                     FHD 1080P ORIGINAL
                   </div>
                 </div>
@@ -325,7 +326,7 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
                   </div>
                   <div className="p-3 bg-slate-50/50 rounded-xl border border-slate-200">
                     <span className="text-slate-400 text-3xs font-extrabold uppercase block leading-none mb-1">Document Type</span>
-                    <span className="font-display font-medium text-blue-800 text-xs">{selectedDoc.documentType}</span>
+                    <span className="font-display font-extrabold text-emerald-850 text-xs">{selectedDoc.documentType}</span>
                   </div>
                   <div className="p-3 bg-slate-50/50 rounded-xl border border-slate-200">
                     <span className="text-slate-400 text-3xs font-extrabold uppercase block leading-none mb-1">Indexed File Size</span>
@@ -345,9 +346,9 @@ export default function SearchView({ documents, onTriggerNewScanForUser, onDelet
 
                 {/* Notes and properties */}
                 {selectedDoc.notes && (
-                  <div className="p-4 bg-blue-50/25 border border-blue-100 rounded-xl">
-                    <span className="text-blue-950 font-display font-bold text-2xs block flex items-center gap-1.5 leading-none mb-2">
-                      <Notebook className="w-3.5 h-3.5 text-blue-600" />
+                  <div className="p-4 bg-emerald-50/25 border border-emerald-100 rounded-xl">
+                    <span className="text-emerald-950 font-display font-bold text-2xs block flex items-center gap-1.5 leading-none mb-2">
+                      <Notebook className="w-3.5 h-3.5 text-amber-600" />
                       <span>Security Vault Annotations</span>
                     </span>
                     <p className="text-slate-600 text-xs leading-relaxed font-sans">{selectedDoc.notes}</p>

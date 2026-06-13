@@ -52,9 +52,9 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
       <div className="mb-8" id="cloud-data-header">
         <h3 className="text-2xl font-display font-extrabold text-slate-800 flex items-center gap-2">
           <span>Firebase Cloud Hub</span>
-          <Database className="w-5 h-5 text-blue-600 shrink-0" />
+          <Database className="w-5 h-5 text-emerald-700 shrink-0" />
         </h3>
-        <p className="text-slate-400 text-xs mt-1 font-medium">
+        <p className="text-slate-405 text-xs mt-1 font-medium">
           Active secure database state, client authentication tokens, and direct Cloud Console utilities.
         </p>
       </div>
@@ -64,7 +64,7 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-6 bg-white border border-slate-200 rounded-2xl shadow-3d-white flex flex-col justify-between"
+          className="p-6 bg-white border border-slate-205 rounded-2xl shadow-3d-white flex flex-col justify-between"
           id="cloud-latency-card"
         >
           <div className="flex items-center justify-between mb-4">
@@ -81,8 +81,8 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
               Active Sync
             </h4>
             <div className="flex items-center gap-1.5 mt-1">
-              <CloudLightning className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
-              <p className="text-slate-400 text-2xs font-bold uppercase tracking-wider">
+              <CloudLightning className="w-3.5 h-3.5 text-emerald-600 animate-pulse" />
+              <p className="text-slate-500 text-2xs font-bold uppercase tracking-wider">
                 Ping: {latency}ms (Connected)
               </p>
             </div>
@@ -94,14 +94,14 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="p-6 bg-white border border-slate-200 rounded-2xl shadow-3d-white flex flex-col justify-between"
+          className="p-6 bg-white border border-slate-205 rounded-2xl shadow-3d-white flex flex-col justify-between"
           id="cloud-records-card"
         >
           <div className="flex items-center justify-between mb-4">
             <span className="text-3xs font-extrabold text-slate-400 uppercase tracking-wider">
               Secure Registry
             </span>
-            <Layers className="w-4 h-4 text-blue-500" />
+            <Layers className="w-4 h-4 text-emerald-700" />
           </div>
           <div>
             <h4 className="text-2xl font-display font-black text-slate-800">
@@ -118,14 +118,14 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="p-6 bg-white border border-slate-200 rounded-2xl shadow-3d-white flex flex-col justify-between"
+          className="p-6 bg-white border border-slate-205 rounded-2xl shadow-3d-white flex flex-col justify-between"
           id="cloud-enc-card"
         >
           <div className="flex items-center justify-between mb-4">
             <span className="text-3xs font-extrabold text-slate-400 uppercase tracking-wider">
               Protection Level
             </span>
-            <Shield className="w-4 h-4 text-blue-600" />
+            <Shield className="w-4 h-4 text-amber-500" />
           </div>
           <div>
             <h4 className="text-2xl font-display font-black text-slate-800">
@@ -143,17 +143,17 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.25 }}
-        className="relative overflow-hidden p-8 rounded-3xl bg-linear-to-b from-slate-900 to-blue-950 text-white border border-white/10 shadow-3d-blue mb-8"
+        className="relative overflow-hidden p-8 rounded-3xl bg-linear-to-b from-emerald-950 via-emerald-900 to-neutral-950 text-white border border-amber-500/30 shadow-3d-emerald mb-8"
         id="cloud-console-banner"
       >
-        <div className="absolute top-[-50px] right-[-30px] w-64 h-64 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute top-[-50px] right-[-30px] w-64 h-64 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-3 text-center md:text-left">
-            <span className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full font-mono text-3xs font-extrabold uppercase tracking-widest border border-blue-400/20">
+            <span className="px-3 py-1 bg-amber-500/15 text-amber-300 rounded-full font-mono text-3xs font-extrabold uppercase tracking-widest border border-amber-400/20">
               Live Database Manager
             </span>
-            <h4 className="text-2xl font-display font-extrabold tracking-tight">
+            <h4 className="text-2xl font-display font-extrabold tracking-tight text-white">
               Open Your Firebase Data Console
             </h4>
             <p className="text-slate-300 text-xs max-w-lg leading-relaxed">
@@ -165,11 +165,11 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
             href={firebaseConsoleUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 px-6 py-4 bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-sm rounded-xl flex items-center gap-2 shadow-3d-blue transition-all cursor-pointer transform active:translate-y-0.5 select-none"
+            className="shrink-0 px-6 py-4 bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-display font-bold text-sm rounded-xl border border-amber-500/35 flex items-center gap-2 shadow-3d-emerald transition-all cursor-pointer transform active:translate-y-0.5 select-none"
             id="open-firebase-console-btn"
           >
             <span>Open Firebase Data</span>
-            <ExternalLink className="w-4 h-4 animate-bounce" />
+            <ExternalLink className="w-4 h-4 text-amber-200 animate-bounce" />
           </a>
         </div>
       </motion.div>
@@ -179,7 +179,7 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
         {/* User Auth Credentials Info */}
         <div className="p-6 bg-white border border-slate-205 rounded-2xl shadow-3d-white space-y-4">
           <h4 className="font-display font-black text-sm text-slate-800 flex items-center gap-2 border-b border-dashed border-slate-100 pb-3">
-            <UserCheck className="w-4 h-4 text-blue-600" />
+            <UserCheck className="w-4 h-4 text-emerald-700" />
             <span>Active User Token Credentials</span>
           </h4>
           
@@ -197,7 +197,7 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
               <span className="text-4xs font-extrabold text-slate-400 uppercase tracking-wider block">
                 Primary Identity Token
               </span>
-              <p className="text-xs font-display font-extrabold text-slate-700 mt-1 truncate">
+              <p className="text-xs font-display font-extrabold text-slate-750 mt-1 truncate">
                 {currentUser?.email || 'guest.secure@documentstore.com'}
               </p>
             </div>
@@ -217,7 +217,7 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
         {/* Database Specifications Config */}
         <div className="p-6 bg-white border border-slate-205 rounded-2xl shadow-3d-white space-y-4">
           <h4 className="font-display font-black text-sm text-slate-800 flex items-center gap-2 border-b border-dashed border-slate-100 pb-3">
-            <Server className="w-4 h-4 text-blue-600" />
+            <Server className="w-4 h-4 text-amber-600" />
             <span>Project Target Schemas</span>
           </h4>
 
@@ -240,12 +240,12 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
               </code>
             </div>
 
-            <div className="flex justify-between items-center text-2xs font-semibold bg-blue-50/45 p-3 rounded-xl border border-blue-100 text-blue-900">
+            <div className="flex justify-between items-center text-2xs font-semibold bg-amber-50/45 p-3 rounded-xl border border-amber-200 text-amber-900">
               <span className="flex items-center gap-1.5">
-                <Server className="w-3.5 h-3.5 text-blue-600" />
+                <Server className="w-3.5 h-3.5 text-amber-600" />
                 Region: Google Cloud Multi-Region
               </span>
-              <span className="font-mono text-3xs font-extrabold bg-blue-100 text-blue-850 py-0.5 px-1.5 rounded">
+              <span className="font-mono text-3xs font-extrabold bg-amber-100 text-amber-850 py-0.5 px-1.5 rounded border border-amber-200">
                 Asia-SE1
               </span>
             </div>
@@ -264,7 +264,7 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 bg-white rounded-xl border border-slate-100 text-slate-700 font-sans text-xs gap-2">
             <div>
               <span className="font-bold block">User Settings Node</span>
-              <code className="text-3xs font-mono font-extrabold text-blue-600 block mt-0.5">
+              <code className="text-3xs font-mono font-extrabold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded block mt-0.5">
                 /users/&#123;userId&#125;
               </code>
             </div>
@@ -276,7 +276,7 @@ export default function CloudDataView({ profile, documents, currentUser }: Cloud
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 bg-white rounded-xl border border-slate-100 text-slate-700 font-sans text-xs gap-2">
             <div>
               <span className="font-bold block">Holder File Registers Subcollection</span>
-              <code className="text-3xs font-mono font-extrabold text-blue-600 block mt-0.5">
+              <code className="text-3xs font-mono font-extrabold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded block mt-0.5">
                 /users/&#123;userId&#125;/documents/&#123;documentId&#125;
               </code>
             </div>

@@ -42,14 +42,14 @@ export default function DashboardView({
   };
 
   const categories: { type: DocumentCategory; label: string; icon: any; color: string; bg: string }[] = [
-    { type: 'Aadhaar', label: 'Aadhaar Card', icon: IdCard, color: 'text-blue-700', bg: 'bg-blue-50' },
-    { type: 'License', label: 'All Licenses', icon: Milestone, color: 'text-cyan-700', bg: 'bg-cyan-50' },
-    { type: 'Marksheet', label: 'Mark Sheets', icon: GraduationCap, color: 'text-indigo-700', bg: 'bg-indigo-50' },
-    { type: 'Birth Cert.', label: 'Birth Cert.', icon: Award, color: 'text-blue-800', bg: 'bg-blue-50' },
-    { type: 'Banking', label: 'Banking Books', icon: Database, color: 'text-cyan-800', bg: 'bg-cyan-50' },
-    { type: 'Photos', label: 'Secure Photos', icon: Image, color: 'text-indigo-805', bg: 'bg-indigo-100/40' },
-    { type: 'Community', label: 'Community Cert', icon: FileCheck2, color: 'text-blue-600', bg: 'bg-blue-50' },
-    { type: 'Others', label: 'Other Papers', icon: FileText, color: 'text-slate-600', bg: 'bg-slate-150' },
+    { type: 'Aadhaar', label: 'Aadhaar Card', icon: IdCard, color: 'text-emerald-800', bg: 'bg-emerald-50' },
+    { type: 'License', label: 'All Licenses', icon: Milestone, color: 'text-amber-800', bg: 'bg-amber-50' },
+    { type: 'Marksheet', label: 'Mark Sheets', icon: GraduationCap, color: 'text-emerald-900', bg: 'bg-emerald-100/70' },
+    { type: 'Birth Cert.', label: 'Birth Cert.', icon: Award, color: 'text-amber-900', bg: 'bg-amber-50' },
+    { type: 'Banking', label: 'Banking Books', icon: Database, color: 'text-emerald-800', bg: 'bg-emerald-50/50' },
+    { type: 'Photos', label: 'Secure Photos', icon: Image, color: 'text-amber-800', bg: 'bg-amber-50/50' },
+    { type: 'Community', label: 'Community Cert', icon: FileCheck2, color: 'text-emerald-700', bg: 'bg-emerald-50' },
+    { type: 'Others', label: 'Other Papers', icon: FileText, color: 'text-slate-600', bg: 'bg-slate-100' },
   ];
 
   const recentDocs = [...documents]
@@ -68,16 +68,16 @@ export default function DashboardView({
         <div>
           <h2 className="text-3xl font-display font-black text-slate-800 tracking-tight flex items-center gap-2">
             <span>DS Document Store</span>
-            <Sparkles className="w-5 h-5 text-blue-600 shrink-0" />
+            <Sparkles className="w-5 h-5 text-amber-500 shrink-0" />
           </h2>
           <p className="text-slate-500 text-xs mt-1.5 font-medium">
-            Welcome back! Securely upload, categorize, and download high-contrast 4K paper duplicates.
+            Welcome back! Securely upload, categorize, and download high-contrast paper duplicates with beautiful gold filters.
           </p>
         </div>
 
         {/* Sync Status Badge */}
         <div className="flex items-center gap-2 py-2 px-3.5 bg-white rounded-2xl border border-slate-200 shadow-3d-white text-xs">
-          <div className={`w-2.5 h-2.5 rounded-full ${onlineStatus ? 'bg-blue-650 animate-pulse' : 'bg-slate-305'}`} />
+          <div className={`w-2.5 h-2.5 rounded-full ${onlineStatus ? 'bg-emerald-600 animate-pulse' : 'bg-slate-305'}`} />
           <span className="font-display font-bold text-slate-700">
             {onlineStatus ? 'Cloud Pipeline Online' : 'Local Offline Safe Mode'}
           </span>
@@ -87,27 +87,27 @@ export default function DashboardView({
       {/* Main Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Total Documents 3D Card */}
-        <div className="md:col-span-1 min-h-[160px] bg-linear-to-br from-blue-700 via-blue-900 to-indigo-950 rounded-3xl p-6 text-white shadow-3d-blue border-2 border-white/10 flex flex-col justify-between relative overflow-hidden">
-          {/* Decorative bubble gradient */}
-          <div className="absolute right-[-20px] bottom-[-20px] w-36 h-36 rounded-full bg-blue-500/20 blur-2xl pointer-events-none" />
+        <div className="md:col-span-1 min-h-[160px] bg-linear-to-br from-emerald-950 via-emerald-900 to-neutral-950 rounded-3xl p-6 text-white shadow-3d-emerald border-2 border-amber-500/30 flex flex-col justify-between relative overflow-hidden">
+          {/* Decorative gold gradient bubble */}
+          <div className="absolute right-[-20px] bottom-[-20px] w-36 h-36 rounded-full bg-amber-500/10 blur-2xl pointer-events-none" />
 
           <div className="flex items-start justify-between">
             <div>
-              <span className="text-blue-300 text-3xs font-extrabold tracking-widest uppercase">
+              <span className="text-amber-300 text-3xs font-extrabold tracking-widest uppercase">
                 TOTAL SECURE STORAGE
               </span>
-              <h3 className="text-5xl font-display font-extrabold tracking-normal mt-2.5">
+              <h3 className="text-5xl font-display font-extrabold tracking-normal mt-2.5 text-amber-100">
                 {documents.length}
               </h3>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white backdrop-blur-xs shadow-inner">
+            <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-amber-200 backdrop-blur-xs shadow-inner">
               <FileText className="w-6 h-6 stroke-[2]" />
             </div>
           </div>
 
-          <div className="flex items-center gap-2 mt-4 text-blue-200 text-xs font-semibold bg-white/5 py-1.5 px-3 rounded-xl border border-white/5 w-fit">
-            <TrendingUp className="w-4 h-4" />
-            <span>Static AES Encryption Valid</span>
+          <div className="flex items-center gap-2 mt-4 text-emerald-100 text-xs font-semibold bg-white/5 py-1.5 px-3 rounded-xl border border-white/5 w-fit">
+            <TrendingUp className="w-4 h-4 text-amber-400" />
+            <span>Premium Gold Safekeeping Valid</span>
           </div>
         </div>
 
@@ -118,25 +118,25 @@ export default function DashboardView({
               manual scanner engine
             </span>
             <h4 className="font-display font-extrabold text-base text-slate-700">
-              Uploade & Enhance Instantly
+              Upload & Enhance Instantly
             </h4>
             <p className="text-slate-405 text-2xs font-semibold mt-1">
-              Select pictures of Aadhaar, Marsksheets, Licenses, and perform auto-contrast alignment inside our private vault sandbox.
+              Select pictures of Aadhaar, Marksheets, Licenses, and perform auto-contrast alignment inside our private vault sandbox.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-6">
             <button
               onClick={onQuickScanTrigger}
-              className="flex-1 py-3.5 px-6 rounded-2xl bg-blue-600 hover:bg-blue-750 text-white font-display font-bold text-xs flex items-center justify-center gap-2.5 shadow-3d-blue cursor-pointer transition-all active:translate-y-0.5"
+              className="flex-1 py-3.5 px-6 rounded-2xl bg-emerald-800 hover:bg-emerald-950 text-amber-300 border border-amber-550/30 font-display font-bold text-xs flex items-center justify-center gap-2.5 shadow-3d-emerald cursor-pointer transition-all active:translate-y-0.5"
               id="dash-scan-quick"
             >
-              <Scan className="w-4.5 h-4.5" />
+              <Scan className="w-4.5 h-4.5 text-amber-400 animate-pulse" />
               <span>Begin Camera Scan</span>
             </button>
             <button
               onClick={() => setActiveTab('download')}
-              className="flex-1 py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-display font-bold text-xs border border-slate-250 flex items-center justify-center gap-2 shadow-3d-white cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-50 text-slate-705 border border-slate-250 hover:border-emerald-300 font-display font-bold text-xs flex items-center justify-center gap-2 shadow-3d-white cursor-pointer"
               id="dash-download-quick"
             >
               <span>Download PDF folders</span>
@@ -150,11 +150,11 @@ export default function DashboardView({
       <div className="mt-8">
         <div className="flex items-center justify-between mb-4">
           <h4 className="font-display font-extrabold text-base text-slate-700 flex items-center gap-2">
-            <IdCard className="w-5 h-5 text-blue-600" />
+            <IdCard className="w-5 h-5 text-emerald-700" />
             <span>Document Categories</span>
           </h4>
-          <span className="text-blue-700 font-mono text-xs font-black uppercase">
-            3D VAULT
+          <span className="text-amber-600 font-mono text-xs font-black uppercase tracking-wider">
+            ⭐ 3D LUXURY VAULT
           </span>
         </div>
 
@@ -167,7 +167,7 @@ export default function DashboardView({
                 whileHover={{ scale: 1.03, y: -2 }}
                 onClick={() => handleCategoryClick(cat.type)}
                 key={idx}
-                className="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-3d-white hover:border-blue-300 hover:shadow-3d-blue/5 cursor-pointer flex flex-col justify-between min-h-[110px] group transition-all"
+                className="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-3d-white hover:border-amber-400 hover:shadow-3d-emerald/5 cursor-pointer flex flex-col justify-between min-h-[110px] group transition-all"
                 id={`dash-category-cell-${idx}`}
               >
                 <div className="flex items-center justify-between">
@@ -191,7 +191,7 @@ export default function DashboardView({
       {/* Recent activity uploads */}
       <div className="mt-8 mb-12">
         <h4 className="font-display font-extrabold text-base text-slate-700 flex items-center gap-2 mb-4">
-          <Database className="w-4.5 h-4.5 text-blue-600" />
+          <Database className="w-4.5 h-4.5 text-emerald-700" />
           <span>Recent Upload Activity</span>
         </h4>
 
@@ -205,11 +205,11 @@ export default function DashboardView({
               <div
                 key={doc.id}
                 onClick={() => handleCategoryClick(doc.documentType)}
-                className="p-4 rounded-2xl border border-slate-250 bg-white shadow-3d-white hover:border-blue-300 hover:shadow-3d-blue/5 cursor-pointer flex items-center justify-between gap-4 group transition-all"
+                className="p-4 rounded-2xl border border-slate-250 bg-white shadow-3d-white hover:border-amber-400 hover:shadow-3d-emerald/5 cursor-pointer flex items-center justify-between gap-4 group transition-all"
                 id={`dash-recent-item-${idx}`}
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100/50 flex items-center justify-center text-emerald-700 shrink-0">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div className="truncate max-w-[150px] sm:max-w-xs block">
@@ -226,7 +226,7 @@ export default function DashboardView({
                   <span className="text-slate-400 font-mono text-3xs font-bold hidden sm:inline">
                     {doc.fileSize}
                   </span>
-                  <div className="py-1 px-2.5 rounded-lg bg-blue-50 text-blue-700 text-2xs font-extrabold uppercase font-mono border border-blue-100 shadow-sm">
+                  <div className="py-1 px-2.5 rounded-lg bg-emerald-50 text-emerald-800 text-2xs font-extrabold uppercase font-mono border border-emerald-100 shadow-sm">
                     COMPLETED
                   </div>
                 </div>
@@ -242,12 +242,12 @@ export default function DashboardView({
           whileHover={{ scale: 1.15 }}
           whileTap={{ scale: 0.92 }}
           onClick={onQuickScanTrigger}
-          className="w-16 h-16 rounded-full bg-linear-to-tr from-blue-500 to-blue-600 border-4 border-white text-white flex items-center justify-center shadow-3d-blue cursor-pointer relative"
+          className="w-16 h-16 rounded-full bg-linear-to-tr from-emerald-600 via-emerald-700 to-amber-700 border-4 border-amber-400 text-white flex items-center justify-center shadow-3d-emerald cursor-pointer relative"
           id="dash-float-scan"
         >
           {/* Inner details to mock bubble glowing */}
           <div className="absolute top-1 left-2.5 w-4 h-2 bg-white/30 rounded-full blur-2xs" />
-          <Plus className="w-8 h-8 stroke-[3.2]" />
+          <Plus className="w-8 h-8 stroke-[3.2] text-amber-200" />
         </motion.button>
       </div>
     </div>

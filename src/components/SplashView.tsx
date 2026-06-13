@@ -70,11 +70,11 @@ export default function SplashView({ onComplete }: SplashViewProps) {
             stiffness: 140,
             damping: 12,
           }}
-          className="relative w-44 h-44 rounded-full flex items-center justify-center bg-radial from-emerald-400 to-emerald-600 shadow-3d-green border-4 border-white/90 cursor-pointer"
+          className="relative w-44 h-44 rounded-full flex items-center justify-center bg-radial from-emerald-800 to-emerald-950 shadow-3d-emerald border-4 border-amber-400 cursor-pointer"
         >
           {/* Internal rotating glowing rings */}
           <motion.div
-            className="absolute inset-1 rounded-full border border-white/30"
+            className="absolute inset-1 rounded-full border border-amber-450/30"
             animate={{ rotate: 360 }}
             transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
           />
@@ -85,10 +85,10 @@ export default function SplashView({ onComplete }: SplashViewProps) {
           />
 
           {/* Glow bubble effect on the emblem */}
-          <div className="absolute top-2 left-6 w-10 h-6 bg-white/40 rounded-full blur-xs transform -rotate-12" />
+          <div className="absolute top-2 left-6 w-10 h-6 bg-white/20 rounded-full blur-xs transform -rotate-12" />
 
           {/* Core DS Letters */}
-          <span className="font-display font-bold text-6xl text-white tracking-widest drop-shadow-md">
+          <span className="font-display font-black text-6xl text-amber-300 tracking-widest drop-shadow-lg">
             DS
           </span>
         </motion.div>

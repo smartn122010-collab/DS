@@ -45,20 +45,21 @@ export default function LoginView({ onSuccess }: LoginViewProps) {
     });
   };
 
-  // Standard template floating list
+  // Premium Emerald & Gold template floating list
   const templates = [
-    { title: 'Aadhaar Card', bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', x: 10, y: 15, delay: 0 },
-    { title: 'Marksheet (10th/12th)', bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', x: 75, y: 22, delay: 1 },
-    { title: 'Driving License', bg: 'bg-cyan-50', text: 'text-cyan-700', border: 'border-cyan-200', x: 80, y: 70, delay: 2 },
-    { title: 'Birth Certificate', bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-300', x: 15, y: 75, delay: 1.5 },
-    { title: 'Bank Passbook', bg: 'bg-indigo-50', text: 'text-indigo-800', border: 'border-indigo-300', x: 8, y: 45, delay: 0.5 },
-    { title: 'Photos Vault', bg: 'bg-cyan-50', text: 'text-cyan-800', border: 'border-cyan-300', x: 82, y: 46, delay: 2.5 },
+    { title: 'Aadhaar Card', bg: 'bg-emerald-50/80', text: 'text-emerald-800', border: 'border-emerald-200/60', x: 10, y: 15, delay: 0 },
+    { title: 'Marksheet (10th/12th)', bg: 'bg-amber-50/80', text: 'text-amber-800', border: 'border-amber-200/60', x: 75, y: 22, delay: 1 },
+    { title: 'Driving License', bg: 'bg-emerald-50/80', text: 'text-emerald-700', border: 'border-emerald-200/60', x: 80, y: 70, delay: 2 },
+    { title: 'Birth Certificate', bg: 'bg-emerald-50/90', text: 'text-emerald-900', border: 'border-amber-305/40', x: 15, y: 75, delay: 1.5 },
+    { title: 'Bank Passbook', bg: 'bg-amber-50/90', text: 'text-amber-900', border: 'border-amber-300/40', x: 8, y: 45, delay: 0.5 },
+    { title: 'Photos Vault', bg: 'bg-emerald-50/80', text: 'text-emerald-800', border: 'border-emerald-300/60', x: 82, y: 46, delay: 2.5 },
   ];
 
   return (
-    <div className="relative w-full h-screen bg-slate-50 flex items-center justify-center overflow-hidden font-sans">
-      {/* Background design - ambient blues */}
-      <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-radial from-blue-100/40 via-transparent to-transparent pointer-events-none" />
+    <div className="relative w-full h-screen bg-neutral-900 flex items-center justify-center overflow-hidden font-sans">
+      {/* Background design - ambient rich Emerald & Gold luxury gradient clouds */}
+      <div className="absolute top-[-30%] left-[-20%] w-[120%] h-[120%] bg-radial from-emerald-900/40 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute bottom-[-30%] right-[-20%] w-[120%] h-[120%] bg-radial from-amber-500/10 via-transparent to-transparent pointer-events-none" />
 
       {/* Floating scattered premium mockup cards in the background */}
       <div className="absolute inset-0 overflow-hidden hidden md:block pointer-events-none select-none">
@@ -68,7 +69,7 @@ export default function LoginView({ onSuccess }: LoginViewProps) {
             style={{ left: `${t.x}%`, top: `${t.y}%` }}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{
-              opacity: [0.3, 0.5, 0.3],
+              opacity: [0.35, 0.65, 0.35],
               y: [0, -12, 0],
               scale: [0.95, 1.02, 0.95],
               rotate: idx % 2 === 0 ? [5, 9, 5] : [-5, -9, -5],
@@ -79,17 +80,17 @@ export default function LoginView({ onSuccess }: LoginViewProps) {
               ease: 'easeInOut',
               delay: t.delay,
             }}
-            className={`absolute px-5 py-4 rounded-xl border ${t.border} ${t.bg} shadow-md flex items-center gap-3 w-56`}
+            className={`absolute px-5 py-4 rounded-xl border ${t.border} ${t.bg} shadow-lg backdrop-blur-md flex items-center gap-3 w-56`}
           >
-            <div className={`p-2 rounded-lg ${t.bg} border ${t.border}`}>
+            <div className={`p-2 rounded-lg bg-white/80 border ${t.border}`}>
               <FileText className={`w-5 h-5 ${t.text}`} />
             </div>
             <div>
-              <p className={`text-xs font-mono font-bold ${t.text} opacity-60`}>TEMPLATE</p>
-              <h4 className={`text-sm font-display font-bold text-slate-700`}>{t.title}</h4>
+              <p className={`text-[9px] font-mono font-black ${t.text} opacity-80 tracking-widest`}>PREMIUM</p>
+              <h4 className={`text-sm font-display font-bold text-neutral-800`}>{t.title}</h4>
             </div>
-            {/* Tiny visual badge */}
-            <div className="ml-auto w-2 h-2 rounded-full bg-blue-400 animate-ping" />
+            {/* Tiny gold visual beacon */}
+            <div className="ml-auto w-2 h-2 rounded-full bg-amber-400 animate-ping" />
           </motion.div>
         ))}
       </div>
@@ -99,29 +100,29 @@ export default function LoginView({ onSuccess }: LoginViewProps) {
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', damping: 15, stiffness: 100 }}
-        className="relative z-10 w-full max-w-md mx-4 p-8 glass-card rounded-3xl border-2 border-blue-100 shadow-3d-white text-center flex flex-col justify-between items-center"
+        className="relative z-10 w-full max-w-sm mx-4 p-8 bg-neutral-950/80 backdrop-blur-xl rounded-3xl border-2 border-amber-500/30 shadow-3d-gold text-center flex flex-col justify-between items-center"
       >
         {/* Header circular insignia */}
         <div className="mb-6">
           <motion.div
-            whileHover={{ scale: 1.1, rotate: 10 }}
-            className="w-20 h-20 rounded-2xl bg-linear-to-tr from-blue-600 to-indigo-750 flex items-center justify-center text-white font-display font-bold text-4xl shadow-3d-blue border-2 border-white mx-auto relative cursor-pointer"
+            whileHover={{ scale: 1.08, rotate: 6 }}
+            className="w-20 h-20 rounded-2xl bg-linear-to-tr from-emerald-800 via-emerald-900 to-amber-950 flex items-center justify-center text-amber-400 font-display font-black text-4xl shadow-3d-emerald border-2 border-amber-405 mx-auto relative cursor-pointer"
           >
             DS
-            <div className="absolute top-1 left-2 w-4 h-2 bg-white/30 rounded-full blur-2xs" />
+            <div className="absolute top-1 left-2 w-4 h-2 bg-white/20 rounded-full blur-2xs" />
           </motion.div>
-          <h2 className="text-3xl font-display font-extrabold text-slate-800 tracking-tight mt-5">
-            Document Store
+          <h2 className="text-3xl font-display font-extrabold text-white tracking-tight mt-5">
+            Document <span className="bg-linear-to-r from-amber-200 via-amber-400 to-yellow-500 bg-clip-text text-transparent">Vault</span>
           </h2>
-          <p className="text-slate-500 text-sm mt-1 max-w-xs mx-auto">
-            Secure, Store, and Export Your Crucial Files Anytime.
+          <p className="text-slate-400 text-xs mt-1 max-w-xs mx-auto">
+            Secure, Store, and Export Your Crucial Files in Emerald Premium Safekeeping.
           </p>
         </div>
 
         {/* Floating templates scattered internally on mobile screen sizes */}
-        <div className="md:hidden flex flex-wrap justify-center gap-1.5 mb-6 max-w-xs opacity-85">
-          {['Aadhaar', 'Marksheet', 'License', 'Birth Cert.', 'Banking', 'Photos'].map((item) => (
-            <span key={item} className="text-2xs font-bold px-2 py-1 bg-blue-50 border border-blue-100 text-blue-700 rounded-md">
+        <div className="md:hidden flex flex-wrap justify-center gap-1.5 mb-6 max-w-xs opacity-90">
+          {['Aadhaar', 'Marksheet', 'License', 'Certificates', 'Banking', 'Vault'].map((item) => (
+            <span key={item} className="text-[10px] font-bold px-2.5 py-1 bg-emerald-950/50 border border-amber-500/30 text-amber-300 rounded-md">
               {item}
             </span>
           ))}
@@ -137,9 +138,9 @@ export default function LoginView({ onSuccess }: LoginViewProps) {
             className="w-full relative group"
             id="google-signin-btn"
           >
-            {/* Outer 3D Box Styling */}
-            <div className="absolute inset-0 bg-blue-700 rounded-2xl translate-y-1.5 transition-transform group-active:translate-y-0.5" />
-            <div className="relative w-full flex items-center justify-center gap-3 bg-white border-2 border-slate-200 hover:border-blue-300 py-4 px-6 rounded-2xl font-display font-bold text-slate-700 translate-y-0 active:translate-y-1 transition-all shadow-md group-hover:bg-slate-50">
+            {/* Outer Gold/Emerald 3D Box Styling */}
+            <div className="absolute inset-0 bg-emerald-800 rounded-2xl translate-y-1.5 transition-transform group-active:translate-y-0.5" />
+            <div className="relative w-full flex items-center justify-center gap-3 bg-white border-2 border-amber-400/50 hover:border-amber-400 py-4 px-6 rounded-2xl font-display font-bold text-emerald-950 translate-y-0 active:translate-y-1 transition-all shadow-md group-hover:bg-amber-50/50">
               <svg className="w-6 h-6 shrink-0" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
@@ -164,15 +165,15 @@ export default function LoginView({ onSuccess }: LoginViewProps) {
 
           {/* Offline / Backup Entry Mechanism */}
           <div className="relative flex py-2 items-center justify-center">
-            <div className="border-t border-slate-300/40 w-1/4" />
-            <span className="text-2xs font-bold text-slate-400 mx-3 uppercase tracking-wider">or access offline</span>
-            <div className="border-t border-slate-300/40 w-1/4" />
+            <div className="border-t border-emerald-900/40 w-1/4" />
+            <span className="text-[10px] font-bold text-emerald-600/70 mx-3 uppercase tracking-wider">or access offline</span>
+            <div className="border-t border-emerald-900/40 w-1/4" />
           </div>
 
           <motion.button
             whileTap={{ scale: 0.97 }}
             onClick={handleOfflineBypass}
-            className="w-full py-3 px-5 border-2 border-dashed border-blue-300 hover:border-blue-500 text-blue-700 bg-blue-50/50 hover:bg-blue-50 font-display font-medium text-sm rounded-xl transition-all cursor-pointer"
+            className="w-full py-3 px-5 border-2 border-dashed border-amber-500/40 hover:border-amber-550 text-amber-300 bg-emerald-950/40 hover:bg-emerald-950/60 font-display font-medium text-xs rounded-xl transition-all cursor-pointer"
             id="offline-access-btn"
           >
             Access Secure Offline Vault (Demo)
@@ -181,14 +182,14 @@ export default function LoginView({ onSuccess }: LoginViewProps) {
 
         {/* Warning error display */}
         {errorMess && (
-          <div className="mt-4 p-2 text-xs bg-amber-50 border border-amber-200 text-amber-700 rounded-lg">
+          <div className="mt-4 p-2 text-xs bg-amber-950/60 border border-amber-550/45 text-amber-200 rounded-lg">
             {errorMess}
           </div>
         )}
 
         {/* Guarantee Seal footer info */}
-        <div className="mt-8 flex items-center justify-center gap-2 text-slate-400 text-2xs font-semibold uppercase tracking-wider">
-          <Shield className="w-3.5 h-3.5 text-blue-500" />
+        <div className="mt-8 flex items-center justify-center gap-2 text-amber-400/70 text-[10px] font-bold uppercase tracking-widest">
+          <Shield className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
           <span>Active AES-256 Cloud Encryption</span>
         </div>
       </motion.div>

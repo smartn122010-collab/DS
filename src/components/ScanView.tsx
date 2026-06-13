@@ -196,7 +196,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
       {/* Visual Step Banner */}
       <div className="flex items-center justify-between mb-8 max-w-md mx-auto relative px-2">
         <div className="absolute top-1/2 left-2 right-2 h-1 bg-slate-200 -translate-y-1/2 z-0" />
-        <div className="absolute top-1/2 left-2 h-1 bg-blue-500 -translate-y-1/2 transition-all duration-300 z-0" style={{ width: `${(scanStep - 1) * 50}%` }} />
+        <div className="absolute top-1/2 left-2 h-1 bg-emerald-600 -translate-y-1/2 transition-all duration-300 z-0" style={{ width: `${(scanStep - 1) * 50}%` }} />
 
         {[
           { label: 'Import Source', step: 1 },
@@ -207,13 +207,13 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
             <div
               className={`w-9 h-9 rounded-full flex items-center justify-center font-display font-bold text-sm border-2 transition-all ${
                 scanStep >= s.step
-                  ? 'bg-blue-600 text-white border-blue-600 shadow-3d-blue-sm'
+                  ? 'bg-emerald-800 text-amber-300 border-amber-400 shadow-3d-emerald-sm'
                   : 'bg-white text-slate-400 border-slate-300 shadow-xs'
               }`}
             >
               {scanStep > s.step ? '✓' : s.step}
             </div>
-            <span className={`text-2xs font-extrabold tracking-wide uppercase ${scanStep >= s.step ? 'text-blue-850' : 'text-slate-400'}`}>
+            <span className={`text-2xs font-extrabold tracking-wide uppercase ${scanStep >= s.step ? 'text-emerald-900' : 'text-slate-400'}`}>
               {s.label}
             </span>
           </div>
@@ -233,7 +233,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
             <div className="md:col-span-2 glass-card rounded-3xl border border-slate-200/80 p-6 shadow-3d-white flex flex-col justify-between">
               <div>
                 <h3 className="text-xl font-display font-extrabold text-slate-800 flex items-center gap-2">
-                  <Upload className="w-5 h-5 text-blue-600" />
+                  <Upload className="w-5 h-5 text-emerald-700" />
                   <span>Secure Document Scanner & Uploader</span>
                 </h3>
                 <p className="text-slate-400 text-xs mt-1.5 font-medium">
@@ -248,13 +248,13 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                 onDrop={handleDrop}
                 className={`my-6 min-h-[250px] flex items-center justify-center border-2 border-dashed rounded-2xl p-6 transition-all duration-200 cursor-pointer ${
                   isDragging
-                    ? 'border-blue-500 bg-blue-50/40 shadow-inner'
-                    : 'border-slate-200 hover:border-blue-400 bg-slate-50/50 hover:bg-slate-50'
+                    ? 'border-amber-400 bg-emerald-50/40 shadow-inner'
+                    : 'border-slate-200 hover:border-amber-400 bg-slate-50/50 hover:bg-slate-50'
                 }`}
               >
                 <label className="flex flex-col items-center justify-center gap-4 cursor-pointer w-full h-full py-8 text-center" id="upload-label">
-                  <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 border border-blue-105 flex items-center justify-center shadow-md animate-bounce">
-                    <Upload className="w-7 h-7" />
+                  <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-100 flex items-center justify-center shadow-md animate-bounce">
+                    <Upload className="w-7 h-7 text-emerald-850" />
                   </div>
                   <div>
                     <span className="font-display font-bold text-sm text-slate-700 block">
@@ -278,7 +278,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
               </div>
 
               <div className="text-center">
-                <span className="text-blue-700 text-3xs font-black uppercase tracking-widest block">
+                <span className="text-emerald-800 text-3xs font-black uppercase tracking-widest block">
                   ★ Military-Grade AES Secure Offline Capturing Engine ★
                 </span>
               </div>
@@ -302,7 +302,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                       whileTap={{ scale: 0.98 }}
                       onClick={() => handleTemplateSelect(tmpl.dataUrl, tmpl.category)}
                       key={idx}
-                      className="p-3 border border-slate-200 hover:border-blue-300 rounded-xl bg-slate-50/50 hover:bg-blue-50/20 cursor-pointer flex items-center gap-3 transition-all shadow-xs"
+                      className="p-3 border border-slate-200 hover:border-amber-400 rounded-xl bg-slate-50/50 hover:bg-emerald-50/20 cursor-pointer flex items-center gap-3 transition-all shadow-xs"
                       id={`mock-template-item-${idx}`}
                     >
                       <div className="w-10 h-10 border border-slate-350 rounded-lg overflow-hidden bg-white shrink-0 flex items-center justify-center">
@@ -310,7 +310,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                       </div>
                       <div className="truncate">
                         <h5 className="font-display font-bold text-xs text-slate-700">{tmpl.name}</h5>
-                        <span className="text-blue-600 font-mono text-2xs font-extrabold uppercase">
+                        <span className="text-emerald-700 font-mono text-2xs font-extrabold uppercase">
                           {tmpl.category}
                         </span>
                       </div>
@@ -319,9 +319,9 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                 </div>
               </div>
 
-              <div className="p-4 bg-blue-50/50 border border-blue-100 rounded-xl mt-4">
-                <span className="text-blue-800 font-display font-bold text-xs block">Secured Environment</span>
-                <p className="text-blue-650 text-2xs font-medium mt-1 leading-normal">
+              <div className="p-4 bg-emerald-50/50 border border-emerald-100 rounded-xl mt-4">
+                <span className="text-emerald-900 font-display font-bold text-xs block">Secured Environment</span>
+                <p className="text-emerald-700 text-2xs font-medium mt-1 leading-normal">
                   Our system localizes all file processing. No images are passed to unlisted visual processing pools.
                 </p>
               </div>
@@ -340,8 +340,8 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
             {/* Display and Crop canvas area */}
             <div className="md:col-span-2 glass-card rounded-3xl border border-slate-200/80 p-6 shadow-3d-white flex flex-col justify-between items-center relative overflow-hidden">
               <div className="w-full flex items-center justify-between mb-4">
-                <span className="font-mono text-2xs font-bold text-blue-600 block">ENHANCEMENT ENGINE</span>
-                <h4 className="font-display font-bold text-sm text-slate-800 truncate">Crop & Correct Alignment</h4>
+                <span className="font-mono text-2xs font-extrabold text-emerald-700 block uppercase">ENHANCEMENT ENGINE</span>
+                <h4 className="font-display font-black text-sm text-slate-800 truncate">Crop & Correct Alignment</h4>
               </div>
 
               {/* Main Simulated Document Scanner Stage */}
@@ -350,20 +350,20 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
 
                 {/* Grid Scan guide lines overlays if auto crop is on */}
                 {autoCrop && (
-                  <div className="absolute inset-8 border border-blue-400/30 rounded-lg pointer-events-none">
-                    <div className="absolute inset-y-0 left-1/3 border-l border-dashed border-blue-400/20" />
-                    <div className="absolute inset-y-0 right-1/3 border-l border-dashed border-blue-400/20" />
-                    <div className="absolute inset-x-0 top-1/3 border-t border-dashed border-blue-400/20" />
-                    <div className="absolute inset-x-0 bottom-1/3 border-t border-dashed border-blue-400/20" />
+                  <div className="absolute inset-8 border border-amber-500/30 rounded-lg pointer-events-none">
+                    <div className="absolute inset-y-0 left-1/3 border-l border-dashed border-emerald-500/10" />
+                    <div className="absolute inset-y-0 right-1/3 border-l border-dashed border-emerald-500/10" />
+                    <div className="absolute inset-x-0 top-1/3 border-t border-dashed border-emerald-500/10" />
+                    <div className="absolute inset-x-0 bottom-1/3 border-t border-dashed border-emerald-500/10" />
 
-                    {/* Green Laser scanning bar animation simulating 4K Scanner */}
-                    <div className="absolute left-0 right-0 h-0.5 bg-blue-400 shadow-[0_0_10px_#2563eb] animate-bounce" />
+                    {/* Laser scanning bar animation simulating 4K Scanner */}
+                    <div className="absolute left-0 right-0 h-0.5 bg-amber-400 shadow-[0_0_10px_#eab308] animate-bounce" />
 
                     {/* Crop corners indicator dots */}
-                    <div className="absolute top-[-3px] left-[-3px] w-4 h-4 rounded-full border-t-4 border-l-4 border-blue-400" />
-                    <div className="absolute top-[-3px] right-[-3px] w-4 h-4 rounded-full border-t-4 border-r-4 border-blue-400" />
-                    <div className="absolute bottom-[-3px] left-[-3px] w-4 h-4 rounded-full border-b-4 border-l-4 border-blue-400" />
-                    <div className="absolute bottom-[-3px] right-[-3px] w-4 h-4 rounded-full border-b-4 border-r-4 border-blue-400" />
+                    <div className="absolute top-[-3px] left-[-3px] w-4 h-4 rounded-full border-t-4 border-l-4 border-amber-400" />
+                    <div className="absolute top-[-3px] right-[-3px] w-4 h-4 rounded-full border-t-4 border-r-4 border-amber-400" />
+                    <div className="absolute bottom-[-3px] left-[-3px] w-4 h-4 rounded-full border-b-4 border-l-4 border-amber-400" />
+                    <div className="absolute bottom-[-3px] right-[-3px] w-4 h-4 rounded-full border-b-4 border-r-4 border-amber-400" />
                   </div>
                 )}
 
@@ -380,7 +380,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
 
                 {/* Auto Crop text badge */}
                 {autoCrop && (
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-blue-600/90 text-white font-mono text-3xs tracking-widest uppercase">
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-emerald-800/90 text-amber-300 font-mono text-3xs tracking-widest uppercase border border-amber-500/10">
                     AUTO CROP CAPTIVE BOUNDS
                   </div>
                 )}
@@ -397,7 +397,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                 </button>
                 <button
                   onClick={() => setScanStep(3)}
-                  className="flex-1 py-3 bg-blue-600 text-white font-display font-medium text-xs hover:bg-blue-700 rounded-xl shadow-3d-blue-sm cursor-pointer"
+                  className="flex-1 py-3 bg-emerald-800 hover:bg-emerald-900 border border-amber-550/30 text-amber-300 font-display font-bold text-xs rounded-xl shadow-3d-emerald-sm cursor-pointer"
                   id="enhancer-next-btn"
                 >
                   Accept & Enhance Document
@@ -409,7 +409,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
             <div className="glass-card rounded-3xl border border-slate-200/80 p-6 shadow-3d-white flex flex-col justify-between">
               <div>
                 <h4 className="font-display font-extrabold text-base text-slate-800 flex items-center gap-2">
-                  <Sliders className="w-4.5 h-4.5 text-blue-600" />
+                  <Sliders className="w-4.5 h-4.5 text-emerald-700" />
                   <span>Interactive Filters</span>
                 </h4>
                 <p className="text-slate-400 text-2xs font-semibold mt-1">
@@ -430,7 +430,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                       onClick={() => setFilterName(p.id)}
                       className={`w-full p-2.5 rounded-xl border text-left flex flex-col transition-all cursor-pointer ${
                         filterName === p.id
-                          ? 'border-blue-500 bg-blue-50/40 shadow-3d-blue-sm'
+                          ? 'border-amber-400 bg-emerald-50/40 shadow-3d-emerald-sm'
                           : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
@@ -447,7 +447,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                   <div>
                     <div className="flex justify-between items-center text-xs mb-1">
                       <span className="text-slate-650 font-medium">Extra Brightness</span>
-                      <span className="text-blue-700 font-mono font-bold">{brightness}%</span>
+                      <span className="text-emerald-750 font-mono font-bold">{brightness}%</span>
                     </div>
                     <input
                       type="range"
@@ -455,14 +455,14 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                       max="150"
                       value={brightness}
                       onChange={(e) => setBrightness(Number(e.target.value))}
-                      className="w-full accent-blue-600 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer"
+                      className="w-full accent-emerald-700 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between items-center text-xs mb-1">
                       <span className="text-slate-650 font-medium">Extra Contrast</span>
-                      <span className="text-blue-700 font-mono font-bold">{contrast}%</span>
+                      <span className="text-emerald-750 font-mono font-bold">{contrast}%</span>
                     </div>
                     <input
                       type="range"
@@ -470,7 +470,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                       max="150"
                       value={contrast}
                       onChange={(e) => setContrast(Number(e.target.value))}
-                      className="w-full accent-blue-600 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer"
+                      className="w-full accent-emerald-700 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer"
                     />
                   </div>
                 </div>
@@ -492,10 +492,10 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                   <span className="text-slate-650 font-display font-medium text-xs">Aesthetic Crop Framing</span>
                   <button
                     onClick={() => setAutoCrop(!autoCrop)}
-                    className="text-blue-600 focus:outline-hidden cursor-pointer"
+                    className="text-emerald-700 focus:outline-hidden cursor-pointer"
                     id="toggle-crop-btn"
                   >
-                    {autoCrop ? <ToggleRight className="w-10 h-10" /> : <ToggleLeft className="w-10 h-10 text-slate-400" />}
+                    {autoCrop ? <ToggleRight className="w-10 h-10 text-emerald-700" /> : <ToggleLeft className="w-10 h-10 text-slate-400" />}
                   </button>
                 </div>
               </div>
@@ -524,7 +524,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
             <div className="md:col-span-2 glass-card rounded-3xl border border-slate-200/80 p-6 shadow-3d-white flex flex-col justify-between">
               <div>
                 <h4 className="font-display font-extrabold text-base text-slate-800 flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-blue-600" />
+                  <FileText className="w-5 h-5 text-emerald-700" />
                   <span>Index Document Details</span>
                 </h4>
                 <p className="text-slate-400 text-2xs font-semibold mt-1">
@@ -543,11 +543,11 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                       disabled={!!forcedPersonName}
                       onChange={(e) => setPersonName(e.target.value)}
                       placeholder="e.g. Chandra Naveen"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 bg-white font-display font-semibold text-sm transition-all shadow-sm"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-450 focus:ring-2 focus:ring-emerald-50 bg-white font-display font-semibold text-sm transition-all shadow-sm"
                       id="input-person-name"
                     />
                     {forcedPersonName && (
-                      <span className="text-3xs text-blue-655 font-bold uppercase tracking-wider block mt-1">
+                      <span className="text-3xs text-emerald-700 font-bold uppercase tracking-wider block mt-1">
                         Locked: Adding to {forcedPersonName}'s unified folder
                       </span>
                     )}
@@ -573,7 +573,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                           }}
                           className={`py-2.5 px-3.5 border rounded-xl font-display font-bold text-xs text-center transition-all cursor-pointer truncate ${
                             documentType === cat
-                              ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-3d-blue-sm'
+                              ? 'border-amber-450 bg-emerald-50 text-emerald-805 shadow-3d-emerald-sm'
                               : 'border-slate-200 bg-white hover:border-slate-300 text-slate-600'
                           }`}
                         >
@@ -593,7 +593,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                       value={documentName}
                       onChange={(e) => setDocumentName(e.target.value)}
                       placeholder="e.g. Aadhaar Front Side, Driving License back"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 bg-white font-display font-semibold text-sm transition-all shadow-sm"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-450 focus:ring-2 focus:ring-emerald-50 bg-white font-display font-semibold text-sm transition-all shadow-sm"
                       id="input-document-name"
                     />
                   </div>
@@ -608,7 +608,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="e.g. Card valid till 2035. Locked in secure locker."
                       rows={3}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 bg-white font-sans text-sm transition-all resize-none shadow-sm"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-450 focus:ring-2 focus:ring-emerald-50 bg-white font-sans text-sm transition-all resize-none shadow-sm"
                     />
                   </div>
                 </div>
@@ -628,10 +628,10 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                   type="button"
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="flex-1 py-3 bg-blue-600 text-white font-display font-medium text-xs hover:bg-blue-700 rounded-xl shadow-3d-blue shadow-3d-blue-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-3 bg-emerald-805 border border-amber-550/30 text-amber-300 font-display font-bold text-xs hover:bg-emerald-900 rounded-xl shadow-3d-emerald-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   id="metadata-save-btn"
                 >
-                  <Save className="w-4.5 h-4.5" />
+                  <Save className="w-4.5 h-4.5 text-amber-400" />
                   <span>{isSaving ? 'Encrypting & Saving...' : 'Save Vault Document'}</span>
                 </button>
               </div>
@@ -641,7 +641,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
             <div className="glass-card rounded-3xl border border-slate-200/80 p-6 shadow-3d-white flex flex-col justify-between items-center bg-slate-50/50">
               <div className="w-full text-center">
                 <span className="text-slate-400 text-3xs font-extrabold uppercase tracking-wider">Final visual review</span>
-                <p className="text-blue-705 font-display font-bold text-xs mt-1">Processed Image File</p>
+                <p className="text-emerald-800 font-display font-bold text-xs mt-1">Processed Image File</p>
               </div>
 
               <div className="relative border border-slate-250 rounded-xl overflow-hidden shadow-lg bg-slate-900 mt-6 max-h-[220px] aspect-square flex items-center justify-center p-3 select-none">
@@ -664,7 +664,7 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
                 </div>
                 <div className="flex justify-between items-center border-b border-dashed border-slate-200 pb-1.5 text-xs">
                   <span className="text-slate-400">Resolution Status</span>
-                  <span className="text-blue-700 font-mono font-bold">FHD 1080P PRO</span>
+                  <span className="text-emerald-700 font-mono font-bold">FHD 1080P PRO</span>
                 </div>
                 <div className="flex justify-between items-center pb-1 text-xs">
                   <span className="text-slate-400">Aesthetic Presets</span>
@@ -689,10 +689,10 @@ export default function ScanView({ onSave, preselectedCategory, forcedPersonName
               initial={{ scale: 0.9, y: 30 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: -30 }}
-              className="bg-white p-8 rounded-3xl border border-blue-100 shadow-3d-blue max-w-sm text-center"
+              className="bg-white p-8 rounded-3xl border border-amber-100 shadow-3d-emerald max-w-sm text-center"
             >
-              <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white border-4 border-white shadow-3d-blue mx-auto mb-4 relative">
-                <CheckCircle2 className="w-10 h-10" />
+              <div className="w-16 h-16 bg-emerald-805 rounded-full flex items-center justify-center text-amber-300 border-4 border-white shadow-3d-emerald mx-auto mb-4 relative">
+                <CheckCircle2 className="w-10 h-10 text-amber-400" />
                 <div className="absolute top-1 left-3 w-4 h-2 bg-white/20 rounded-full blur-2xs" />
               </div>
               <h3 className="text-2xl font-display font-black text-slate-800">
