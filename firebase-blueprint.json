@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores user profiles, names, themes, and passcode PIN configurations",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user's authentication UID" },
+        "name": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "format": "email", "description": "User's email identifier" },
+        "pinCode": { "type": "string", "description": "4-digit or 6-digit lock PIN passcode" },
+        "theme": { "type": "string", "enum": ["light", "dark"], "description": "Active UI theme" },
+        "driveBackupEnabled": { "type": "boolean", "description": "Whether backing up to Google Drive is enabled" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Profile sign up timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Profile last update timestamp" }
+      },
+      "required": ["uid", "name", "email", "createdAt", "updatedAt"]
+    },
+    "Document": {
+      "title": "Document",
+      "description": "Represents stored documents associated with a person under a user profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique document identifier in Firestore" },
+        "userId": { "type": "string", "description": "UID of the owner user" },
+        "personName": { "type": "string", "description": "The person to whom this document belongs" },
+        "documentType": { "type": "string", "enum": ["Aadhaar", "Community", "Marksheet", "License", "Birth Cert.", "Banking", "Photos", "Others"], "description": "Document categorization category" },
+        "documentName": { "type": "string", "description": "Label of the document" },
+        "fileData": { "type": "string", "description": "Base64 encoded string of cropped/scanned image" },
+        "fileSize": { "type": "string", "description": "Readable file size string" },
+        "notes": { "type": "string", "description": "Additional user notes for the document" },
+        "brightness": { "type": "number", "description": "Applied brightness adjustment amount" },
+        "contrast": { "type": "number", "description": "Applied contrast adjustment amount" },
+        "rotation": { "type": "number", "description": "Angle of rotation in degrees" },
+        "filterName": { "type": "string", "description": "Name of applied color enhancement filter" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Upload/Creation date-time" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update date-time" }
+      },
+      "required": ["id", "userId", "personName", "documentType", "documentName", "fileData", "fileSize", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile with configuration settings"
+    },
+    "users/{userId}/documents/{documentId}": {
+      "schema": "Document",
+      "description": "Subcollection of documents stored for the user, grouped by person"
+    }
+  }
+}

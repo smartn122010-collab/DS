@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Customized premium Royal Blue shades variables */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-950: #172554;
+}
+
+@layer utilities {
+  /* Premium 3D embossed styling */
+  .shadow-3d-green-sm, .shadow-3d-blue-sm {
+    box-shadow: 0 2px 0 0 #1e40af, 0 4px 6px -1px rgba(0, 0, 0, 0.12);
+  }
+  
+  .shadow-3d-green, .shadow-3d-blue {
+    box-shadow: 0 4px 0 0 #1e40af, 0 8px 16px -2px rgba(37, 99, 235, 0.15);
+  }
+
+  .shadow-3d-green-active, .shadow-3d-blue-active {
+    box-shadow: 0 1px 0 0 #1e40af, 0 2px 4px -1px rgba(37, 99, 235, 0.08);
+    transform: translateY(3px);
+  }
+
+  .shadow-3d-red-sm {
+    box-shadow: 0 2px 0 0 #991b1b, 0 4px 6px -1px rgba(0, 0, 0, 0.12);
+  }
+
+  .shadow-3d-red {
+    box-shadow: 0 4px 0 0 #991b1b, 0 8px 16px -2px rgba(220, 38, 38, 0.15);
+  }
+
+  .shadow-3d-red-active {
+    box-shadow: 0 1px 0 0 #991b1b, 0 2px 4px -1px rgba(220, 38, 38, 0.08);
+    transform: translateY(3px);
+  }
+
+  .shadow-3d-white {
+    box-shadow: 0 4px 0 0 #cbd5e1, 0 8px 16px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .shadow-3d-white-active {
+    box-shadow: 0 1px 0 0 #cbd5e1, 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+    transform: translateY(3px);
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Base style enhancements */
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Interactive custom bubble animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Elegant scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Document Store",
+  "description": "A premium white and green document storage vault supporting secure offline access, PIN protection, item scanning, category structure, and automatic PDF exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

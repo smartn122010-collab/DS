@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Common helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUserProfile(data) {
+      return data.uid == request.auth.uid
+        && data.email is string
+        && data.name is string && data.name.size() <= 200
+        && (data.pinCode == null || (data.pinCode is string && (data.pinCode.size() == 4 || data.pinCode.size() == 6)))
+        && (data.theme == 'light' || data.theme == 'dark')
+        && data.driveBackupEnabled is bool
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidUserProfileUpdate(data, oldData) {
+      return data.uid == request.auth.uid
+        && data.email == oldData.email
+        && data.name is string && data.name.size() <= 200
+        && (data.pinCode == null || (data.pinCode is string && (data.pinCode.size() == 4 || data.pinCode.size() == 6)))
+        && (data.theme == 'light' || data.theme == 'dark')
+        && data.driveBackupEnabled is bool
+        && data.createdAt == oldData.createdAt
+        && data.updatedAt == request.time;
+    }
+
+    function isValidDocument(data) {
+      return data.id is string
+        && data.userId == request.auth.uid
+        && data.personName is string && data.personName.size() <= 200
+        && (data.documentType == 'Aadhaar' || data.documentType == 'Community' || data.documentType == 'Marksheet' || data.documentType == 'License' || data.documentType == 'Birth Cert.' || data.documentType == 'Banking' || data.documentType == 'Photos' || data.documentType == 'Others')
+        && data.documentName is string && data.documentName.size() <= 200
+        && data.fileData is string && data.fileData.size() <= 11000000
+        && data.fileSize is string && data.fileSize.size() <= 100
+        && (data.notes == null || (data.notes is string && data.notes.size() <= 1000))
+        && data.brightness is number
+        && data.contrast is number
+        && data.rotation is number
+        && data.filterName is string
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidDocumentUpdate(data, oldData) {
+      return data.id == oldData.id
+        && data.userId == request.auth.uid
+        && data.personName is string && data.personName.size() <= 200
+        && (data.documentType == 'Aadhaar' || data.documentType == 'Community' || data.documentType == 'Marksheet' || data.documentType == 'License' || data.documentType == 'Birth Cert.' || data.documentType == 'Banking' || data.documentType == 'Photos' || data.documentType == 'Others')
+        && data.documentName is string && data.documentName.size() <= 200
+        && data.fileData is string && data.fileData.size() <= 11000000
+        && data.fileSize is string && data.fileSize.size() <= 100
+        && (data.notes == null || (data.notes is string && data.notes.size() <= 1000))
+        && data.brightness is number
+        && data.contrast is number
+        && data.rotation is number
+        && data.filterName is string
+        && data.createdAt == oldData.createdAt
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId) && isValidUserProfileUpdate(request.resource.data, resource.data);
+      allow delete: if isOwner(userId);
+
+      match /documents/{documentId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(documentId) && isValidDocument(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(documentId) && isValidDocumentUpdate(request.resource.data, resource.data);
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}
